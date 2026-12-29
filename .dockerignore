@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+.git/
+frontend/
+docs/
+README.md
+backup_*.json
+data_backup.json
