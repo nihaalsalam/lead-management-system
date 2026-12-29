@@ -12,6 +12,8 @@ User = get_user_model()
 @receiver(post_save, sender=User)
 def ensure_user_profile(sender, instance, created, **kwargs):
     """Automatically create a UserProfile for every newly created user."""
+    if kwargs.get('raw'):
+        return
     default_role = (
         UserProfile.Role.ADMIN if instance.is_superuser else UserProfile.Role.SALES_EXECUTIVE
     )
